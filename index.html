@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gomoku</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <button class="icon-btn left-btn" id="optionsBtn" title="Options">⚙</button>
+    <button class="icon-btn right-btn" id="restartBtn" title="Restart">↻</button>
+
+    <div class="game-layout">
+      <div class="side-panel left-panel">
+        <img id="leftCat" class="cat-img" src="assets/cat_left.jpg" alt="Left cat" />
+      </div>
+
+      <div class="center-panel">
+        <div class="status-bar">
+          <div id="statusText">Current player: X</div>
+        </div>
+        <canvas id="boardCanvas" width="860" height="860"></canvas>
+      </div>
+
+      <div class="side-panel right-panel">
+        <img id="rightCat" class="cat-img" src="assets/cat_right.jpg" alt="Right cat" />
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="optionsOverlay">
+    <div class="modal">
+      <div class="modal-title">Game Options</div>
+      <div class="option-list">
+        <button class="menu-btn" id="openBoardMenu">Board</button>
+        <button class="menu-btn" id="openPieceMenu">Pieces</button>
+        <button class="menu-btn" id="openBackgroundMenu">Background</button>
+      </div>
+      <button class="close-btn" id="closeOptionsBtn">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="boardOverlay">
+    <div class="modal">
+      <div class="modal-title">Board Style</div>
+      <div class="option-list">
+        <button class="menu-btn board-color" data-board-color="#D8B37A">Classic Wood</button>
+        <button class="menu-btn board-color" data-board-color="#E6C79C">Light Wood</button>
+        <button class="menu-btn board-color" data-board-color="#C89B6D">Dark Wood</button>
+        <button class="menu-btn board-color" data-board-color="#AFC3A2">Green Board</button>
+      </div>
+      <button class="close-btn" data-close-overlay="boardOverlay">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="pieceOverlay">
+    <div class="modal">
+      <div class="modal-title">Piece Style</div>
+      <div class="option-list">
+        <button class="menu-btn piece-style" data-piece-style="stone">Classic Stones</button>
+        <button class="menu-btn piece-style" data-piece-style="xo">X / O Minimal</button>
+      </div>
+      <button class="close-btn" data-close-overlay="pieceOverlay">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="backgroundOverlay">
+    <div class="modal">
+      <div class="modal-title">Outer Background</div>
+      <div class="option-list">
+        <button class="menu-btn outer-bg-color" data-outer-bg="#EEE6D8">Soft Beige</button>
+        <button class="menu-btn outer-bg-color" data-outer-bg="#1E2746">Deep Night Blue</button>
+        <button class="menu-btn outer-bg-color" data-outer-bg="#101820">Dark Space</button>
+        <button class="menu-btn" id="useAuroraBg">Aurora Image</button>
+      </div>
+      <button class="close-btn" data-close-overlay="backgroundOverlay">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
