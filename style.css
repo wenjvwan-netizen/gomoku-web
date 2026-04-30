@@ -65,22 +65,6 @@ body {
   align-items: center;
 }
 
-.status-bar {
-  width: min(92vw, 860px);
-  margin-bottom: 10px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(4px);
-  text-align: center;
-}
-
-#statusText {
-  color: var(--text-main);
-  font-size: 20px;
-  font-weight: 700;
-}
-
 #boardCanvas {
   width: min(92vw, 860px);
   height: min(92vw, 860px);
@@ -227,9 +211,5 @@ body {
   .cat-img {
     max-width: 88px;
     max-height: 130px;
-  }
-
-  .status-bar {
-    width: min(94vw, 860px);
   }
 }

@@ -1,7 +1,6 @@
 const appShell = document.getElementById("appShell");
 const canvas = document.getElementById("boardCanvas");
 const ctx = canvas.getContext("2d");
-const statusText = document.getElementById("statusText");
 
 const restartBtn = document.getElementById("restartBtn");
 const undoBtn = document.getElementById("undoBtn");
@@ -28,10 +27,11 @@ const closeOverlayButtons = document.querySelectorAll("[data-close-overlay]");
 
 const boardSize = 15;
 const logicalCanvasSize = 860;
+const boardMargin = 35;
 
 let canvasSize = logicalCanvasSize;
-let cellSize = 50;
-let margin = 35;
+let cellSize = (logicalCanvasSize - boardMargin * 2) / (boardSize - 1);
+let margin = boardMargin;
 let boardPixelSize = cellSize * (boardSize - 1);
 
 let boardBgColor = "#D8B37A";
@@ -86,14 +86,7 @@ function resetGameState() {
   winnerSide = null;
   stopWinnerAnimation();
   updateCats();
-  updateStatus();
   drawBoard();
-}
-
-function updateStatus() {
-  statusText.textContent = gameOver
-    ? `Player ${winnerSide === "left" ? "X" : "O"} wins!`
-    : `Current player: ${currentPlayer}`;
 }
 
 function updateCats() {
@@ -122,8 +115,8 @@ function resizeCanvas() {
   canvas.height = logicalCanvasSize;
 
   canvasSize = logicalCanvasSize;
-  cellSize = 50;
-  margin = 35;
+  margin = boardMargin;
+  cellSize = (canvasSize - margin * 2) / (boardSize - 1);
   boardPixelSize = cellSize * (boardSize - 1);
 
   drawBoard();
@@ -465,7 +458,6 @@ function finishTurn(row, col, player) {
     gameOver = true;
     winnerSide = player === "X" ? "left" : "right";
     updateCats();
-    updateStatus();
     drawBoard();
     playWinSound();
     startWinnerAnimation();
@@ -473,7 +465,6 @@ function finishTurn(row, col, player) {
   }
 
   currentPlayer = currentPlayer === "X" ? "O" : "X";
-  updateStatus();
   drawBoard();
 }
 
@@ -514,7 +505,6 @@ function undoMove() {
 
   stopWinnerAnimation();
   updateCats();
-  updateStatus();
   drawBoard();
 }
 
