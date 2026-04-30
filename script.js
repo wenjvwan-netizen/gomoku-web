@@ -4,6 +4,7 @@ const ctx = canvas.getContext("2d");
 const statusText = document.getElementById("statusText");
 
 const restartBtn = document.getElementById("restartBtn");
+const undoBtn = document.getElementById("undoBtn");
 const optionsBtn = document.getElementById("optionsBtn");
 
 const leftCat = document.getElementById("leftCat");
@@ -42,6 +43,7 @@ let board = [];
 let currentPlayer = "X";
 let gameOver = false;
 let lastMove = null;
+let moveHistory = [];
 let winningCells = [];
 let hoverCell = null;
 let animatingPiece = null;
@@ -77,6 +79,7 @@ function resetGameState() {
   currentPlayer = "X";
   gameOver = false;
   lastMove = null;
+  moveHistory = [];
   winningCells = [];
   hoverCell = null;
   animatingPiece = null;
@@ -480,6 +483,7 @@ function placeMove(row, col) {
 
   board[row][col] = currentPlayer;
   lastMove = { row, col };
+  moveHistory.push({ row, col, player: currentPlayer });
 
   try {
     playPlaceSound();
@@ -490,6 +494,28 @@ function placeMove(row, col) {
   startPieceAnimation(row, col, placedPlayer, () => {
     finishTurn(row, col, placedPlayer);
   });
+}
+
+function undoMove() {
+  if (animatingPiece || moveHistory.length === 0) return;
+
+  const move = moveHistory.pop();
+  board[move.row][move.col] = ".";
+  currentPlayer = move.player;
+  gameOver = false;
+  winnerSide = null;
+  winningCells = [];
+  lastMove = moveHistory.length > 0
+    ? {
+        row: moveHistory[moveHistory.length - 1].row,
+        col: moveHistory[moveHistory.length - 1].col
+      }
+    : null;
+
+  stopWinnerAnimation();
+  updateCats();
+  updateStatus();
+  drawBoard();
 }
 
 function openOverlay(overlay) {
@@ -596,6 +622,10 @@ canvas.addEventListener("touchstart", (event) => {
 
 restartBtn.addEventListener("click", () => {
   resetGameState();
+});
+
+undoBtn.addEventListener("click", () => {
+  undoMove();
 });
 
 optionsBtn.addEventListener("click", () => {

@@ -119,6 +119,10 @@ body {
   right: 18px;
 }
 
+.undo-btn {
+  right: 72px;
+}
+
 .modal-overlay {
   position: fixed;
   inset: 0;
